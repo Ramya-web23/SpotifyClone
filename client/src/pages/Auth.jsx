@@ -15,6 +15,8 @@ export const AuthPage = ({ mode }) => {
     setLoading(true);
     try {
       await (isSignup ? signup(form) : login(form));
+    } catch {
+      // Toasts are emitted by AuthContext; keep the form interactive.
     } finally {
       setLoading(false);
     }

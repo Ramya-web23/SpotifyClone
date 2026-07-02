@@ -54,3 +54,32 @@ export const fallbackHome = {
   featuredPlaylists: fallbackPlaylists,
   genres
 };
+
+export const fallbackUsers = [
+  {
+    _id: 'demo-user',
+    name: 'Demo Listener',
+    email: 'demo@soundwave.dev',
+    password: 'password123',
+    role: 'user',
+    avatar: gradientArt('demo-listener'),
+    bio: 'Exploring SoundWave in local demo mode.',
+    subscription: 'Individual',
+    favoriteGenres: ['Pulse Pop', 'Lo-Fi Focus'],
+    settings: { theme: 'dark', language: 'English', audioQuality: 'High', notifications: true, privateProfile: false },
+    stats: { totalMinutes: 420, songsPlayed: 128 }
+  },
+  {
+    _id: 'admin-user',
+    name: 'SoundWave Admin',
+    email: 'admin@soundwave.dev',
+    password: 'password123',
+    role: 'admin',
+    avatar: gradientArt('soundwave-admin'),
+    bio: 'Managing the SoundWave catalog.',
+    subscription: 'Family',
+    favoriteGenres: ['Deep House', 'Synthwave'],
+    settings: { theme: 'dark', language: 'English', audioQuality: 'High', notifications: true, privateProfile: false },
+    stats: { totalMinutes: 960, songsPlayed: 310 }
+  }
+];

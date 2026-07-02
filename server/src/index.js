@@ -2,6 +2,7 @@ import cors from 'cors';
 import dotenv from 'dotenv';
 import express from 'express';
 import helmet from 'helmet';
+import mongoose from 'mongoose';
 import morgan from 'morgan';
 import rateLimit from 'express-rate-limit';
 import path from 'path';
@@ -29,6 +30,12 @@ app.use(rateLimit({ windowMs: 15 * 60 * 1000, max: 400 }));
 app.use('/uploads', express.static(path.join(__dirname, '..', 'uploads')));
 
 app.get('/api/health', (_req, res) => res.json({ ok: true, service: 'SoundWave API' }));
+app.use('/api', (_req, res, next) => {
+  if (mongoose.connection.readyState !== 1) {
+    return res.status(503).json({ message: 'Database is not configured. Set MONGO_URI and seed the database, or use local demo mode.' });
+  }
+  next();
+});
 app.use('/api/auth', authRoutes);
 app.use('/api/catalog', catalogRoutes);
 app.use('/api/user', userRoutes);
